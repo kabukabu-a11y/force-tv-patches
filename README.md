@@ -30,11 +30,12 @@ This can only unlock a TV interface that **already exists inside the same APK** 
 
 | Patch | Target | Default | What it does |
 |---|---|---|---|
-| Force TV mode for Zangetsu | Zangetsu (any version; verified on 2.3.6) | On | Precise patch for Zangetsu: flips both of its TV checks — the `isTv` device channel used by the Dart UI, and `Globals.isAutoTv` in the built-in CloudStream plugin host. |
+| Force TV mode for Zangetsu | Zangetsu (any version; verified on 2.3.6) | On | Precise patch for Zangetsu: flips both of its TV checks — the `isTv` device channel used by the Dart UI, and `Globals.isAutoTv` in the built-in CloudStream plugin host — and hides the yellow focus box phones draw. |
 | Force TV mode (leanback check) | Universal | **Off** | Makes every boolean method that references a leanback feature string return true. Experimental heuristic. |
 | Force TV mode (UiModeManager check) | Universal | **Off** | Makes every boolean method that queries `UiModeManager.getCurrentModeType()` return true. Experimental heuristic. |
 | Rename app (add TV suffix) | Universal | **Off** | Appends " TV" to the app name: "Zangetsu" → "Zangetsu TV". Experimental — often has no effect. |
 | Rename app (add (TV) suffix) | Universal | **Off** | Appends " (TV)" to the app name: "Zangetsu" → "Zangetsu (TV)". Experimental — often has no effect. |
+| Hide focus highlight | Universal | **Off** | Hides the yellow-green box Android draws around the focused view on phones and tablets (real TVs turn it off). Adds `android:defaultFocusHighlightEnabled=false` to the app's themes. Use together with a Force TV patch; already included in the Zangetsu patch. |
 
 Notes on the universal patches:
 
@@ -109,11 +110,12 @@ Android が用意している TV 判定の方法は主に2つで、多くのア�
 
 | パッチ | 対象 | デフォルト | 内容 |
 |---|---|---|---|
-| Force TV mode for Zangetsu | Zangetsu（全バージョン、検証は 2.3.6） | オン | Zangetsu 専用の精密パッチ。Dart UI が使う `isTv` デバイスチャネルと、内蔵 CloudStream プラグインホストの `Globals.isAutoTv` の両方を書き換えます。 |
+| Force TV mode for Zangetsu | Zangetsu（全バージョン、検証は 2.3.6） | オン | Zangetsu 専用の精密パッチ。Dart UI が使う `isTv` デバイスチャネルと、内蔵 CloudStream プラグインホストの `Globals.isAutoTv` の両方を書き換え、スマホで出る黄色いフォーカス枠も消します。 |
 | Force TV mode (leanback check) | ユニバーサル | オン | leanback フィーチャー文字列を参照する boolean メソッドをすべて true 固定にします。実験的なヒューリスティクスです。 |
 | Force TV mode (UiModeManager check) | ユニバーサル | オン | `UiModeManager.getCurrentModeType()` を呼ぶ boolean メソッドをすべて true 固定にします。実験的なヒューリスティクスです。 |
 | Rename app (add TV suffix) | ユニバーサル | **オフ** | アプリ名の末尾に「 TV」を付けます（例：Zangetsu → Zangetsu TV）。実験的：効かないことも多いです。 |
 | Rename app (add (TV) suffix) | ユニバーサル | **オフ** | アプリ名の末尾に「 (TV)」を付けます（例：Zangetsu → Zangetsu (TV)）。実験的：効かないことも多いです。 |
+| Hide focus highlight | ユニバーサル | **オフ** | スマホやタブレットで、フォーカス中の要素に出る黄緑色の枠（Android 標準のフォーカスハイライト、実機 TV では無効）を消します。アプリのテーマに `android:defaultFocusHighlightEnabled=false` を追加。Force TV 系パッチと一緒に使ってください。Zangetsu 用パッチには組み込み済みです。 |
 
 ユニバーサルパッチの注意：
 
