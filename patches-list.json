@@ -53,6 +53,33 @@
       "options": []
     },
     {
+      "name": "Gboard TV",
+      "description": "Apply to the leanback (Android TV) build of Gboard (version ending in -tv_release), not the phone build: makes its TV keyboard UI installable and usable on phones and tablets, renamed to \"Gboard TV\". The package name stays the same, so it replaces the regular Gboard unless combined with the Clone app patch.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.inputmethod.latin",
+          "name": "Gboard",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#4888F4",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "14.5.08.646428777-tv_release-arm64-v8a",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Hide focus highlight",
       "description": "Universal: hides the yellow-green box Android draws around the focused view on phones and tablets (real TVs turn it off). Use together with a Force TV patch. Focus styles the app draws itself are unchanged.",
       "default": false,
