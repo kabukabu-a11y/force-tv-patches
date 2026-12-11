@@ -31,6 +31,7 @@ This can only unlock a TV interface that **already exists inside the same APK** 
 | Patch | Target | Default | What it does |
 |---|---|---|---|
 | Force TV mode for Zangetsu | Zangetsu (any version; verified on 2.3.6) | On | Precise patch for Zangetsu: flips both of its TV checks — the `isTv` device channel used by the Dart UI, and `Globals.isAutoTv` in the built-in CloudStream plugin host — and hides the yellow focus box phones draw. |
+| Gboard TV | Gboard leanback (Android TV) build 14.5.08.646428777-tv_release | On | Makes the leanback build of Gboard — the only variant with the TV keyboard UI — installable and usable on phones and tablets: relaxes the required leanback feature, disables its signing-certificate check, and renames the IME to "Gboard TV". Apply to the `-tv_release` APK, not the phone build. Package name is unchanged, so combine with Morphe's Clone app patch to keep the regular Gboard alongside. |
 | Force TV mode (leanback check) | Universal | **Off** | Makes every boolean method that references a leanback feature string return true. Experimental heuristic. |
 | Force TV mode (UiModeManager check) | Universal | **Off** | Makes every boolean method that queries `UiModeManager.getCurrentModeType()` return true. Experimental heuristic. |
 | Rename app (add TV suffix) | Universal | **Off** | Appends " TV" to the app name: "Zangetsu" → "Zangetsu TV". Experimental — often has no effect. |
@@ -111,6 +112,7 @@ Android が用意している TV 判定の方法は主に2つで、多くのア�
 | パッチ | 対象 | デフォルト | 内容 |
 |---|---|---|---|
 | Force TV mode for Zangetsu | Zangetsu（全バージョン、検証は 2.3.6） | オン | Zangetsu 専用の精密パッチ。Dart UI が使う `isTv` デバイスチャネルと、内蔵 CloudStream プラグインホストの `Globals.isAutoTv` の両方を書き換え、スマホで出る黄色いフォーカス枠も消します。 |
+| Gboard TV | Gboard leanback（Android TV）版 14.5.08.646428777-tv_release | オン | TV用キーボードUIを持つ唯一の variant である leanback 版 Gboard を、スマホ・タブレットで使えるようにします。leanback フィーチャーの必須指定を解除し、署名証明書チェックを無効化し、IME名を「Gboard TV」に変更。スマホ版ではなく `-tv_release` の APK に当ててください。パッケージ名はそのままなので、通常の Gboard と共存させたい場合は Morphe の Clone app パッチと併用してください。 |
 | Force TV mode (leanback check) | ユニバーサル | オン | leanback フィーチャー文字列を参照する boolean メソッドをすべて true 固定にします。実験的なヒューリスティクスです。 |
 | Force TV mode (UiModeManager check) | ユニバーサル | オン | `UiModeManager.getCurrentModeType()` を呼ぶ boolean メソッドをすべて true 固定にします。実験的なヒューリスティクスです。 |
 | Rename app (add TV suffix) | ユニバーサル | **オフ** | アプリ名の末尾に「 TV」を付けます（例：Zangetsu → Zangetsu TV）。実験的：効かないことも多いです。 |
