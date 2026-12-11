@@ -58,6 +58,22 @@ Morphe's official patch bundle includes a universal **Clone app** patch that cha
 
 Combine the two sources: apply **Clone app** (from the official Morphe Patches source) together with a TV patch from this source, and you get a separate "TV edition" of the app while the untouched original — and its data — stays exactly as it was. This is also the easiest way to test the experimental universal patches safely.
 
+## Gboard TV setup
+
+Gboard is a special case: the phone build contains **no TV keyboard UI at all** — no detection patch can unlock what is not there. The TV keyboard only exists in the separate leanback (Android TV) build, which normally refuses to install on phones. The **Gboard TV** patch removes that barrier.
+
+1. Add this patch source (see Install above) and pick **Gboard** in Morphe Manager.
+2. When Morphe guides you to obtain the original APK, make sure you get the **leanback build**: version `14.5.08.646428777-tv_release-arm64-v8a` (the version name ends in `-tv_release`). The phone build will not work — the patch fails with a clear error if applied to it.
+3. Select the **Gboard TV** patch. To keep the regular Gboard alongside, also select **Clone app** from the official Morphe Patches source; without it, the patched build replaces the regular Gboard.
+4. Patch and install.
+5. Enable the new keyboard: Android Settings → System → Keyboard → On-screen keyboard → turn on **Gboard TV**, then switch to it from the keyboard picker (or your IME switcher).
+
+Notes:
+
+- Japanese input and conversion work. Voice input, account sync and personal-dictionary sync may not, because the re-signed build is not recognized as the official Gboard.
+- The TV keyboard is designed for D-pad / remote navigation; on a touchscreen it still works, but keys are laid out for focus movement.
+- If you previously installed a different Gboard variant under the same package name, uninstall it (or clear its data) before installing the patched build, to avoid data-schema crashes.
+
 ## Compatibility
 
 - ✅ **Verified:** Zangetsu 2.3.6 (TV interface confirmed working on a phone), CloudStream (universal patch, reported working 2026-11-17), VLC 3.7.2 from Google Play (leanback patch; its check runs inside an initializer, covered since v1.1.3; confirmed 2026-11-17 — VLC also has its own "Android TV interface" setting), File Manager + by Alpha Inventor (universal patch, confirmed 2026-11-17).
@@ -137,6 +153,22 @@ Android が用意している TV 判定の方法は主に2つで、多くのア�
 Morphe 公式パッチには、パッチ済みアプリのパッケージ名を変える（デフォルトでは末尾に「.morphe」が付く）ユニバーサルパッチ **Clone app** があります。
 
 公式ソースの **Clone app** と、このソースの TV パッチを一緒に適用すると、公式版とそのデータをそのまま残して、別アプリとして「TV 版」を入れられます。実験的なユニバーサルパッチを安全に試す方法としてもおすすめです。
+
+## Gboard TV の設定
+
+Gboard は特殊なケースです。スマホ版には **TV 用キーボード UI 自体が入っていない**ため、判定パッチでは引き出せません。TV 用キーボードがあるのは別ビルドの leanback（Android TV）版だけで、通常はスマホにインストールできません。**Gboard TV** パッチはその壁を取り除きます。
+
+1. このパッチソースを追加し（上記「使い方」参照）、Morphe Manager で **Gboard** を選びます。
+2. 元 APK の入手ガイドでは、**leanback 版**（バージョン `14.5.08.646428777-tv_release-arm64-v8a`、バージョン名の末尾が `-tv_release`）を取得してください。スマホ版に当てると、理由を表示してエラーで止まります。
+3. **Gboard TV** パッチを選びます。通常の Gboard と共存させたい場合は、公式 Morphe パッチの **Clone app** も一緒に選んでください。付けない場合は通常の Gboard を置き換えます。
+4. パッチしてインストールします。
+5. キーボードを有効化します：Android の設定 → システム → キーボード → 画面キーボード → **Gboard TV** をオンにして、キーボード選択（または IME 切替）で切り替えます。
+
+注意：
+
+- 日本語入力と変換は動作します。音声入力・アカウント同期・個人辞書同期は、再署名ビルドが公式 Gboard として認識されないため動かない可能性があります。
+- TV 用キーボードは十字キー／リモコン操作前提のレイアウトです。タッチでも使えますが、キーの配置はフォーカス移動向けになっています。
+- 同じパッケージ名で別の Gboard variant を入れていた場合は、データ形式の不一致によるクラッシュを避けるため、インストール前にアンインストール（またはデータ消去）してください。
 
 ## 対応状況
 
